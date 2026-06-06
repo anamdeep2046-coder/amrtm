@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AMRTM Admin — Product Manager</title>
+  <meta name="robots" content="noindex, nofollow"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="admin.css"/>
+</head>
+<body>
+
+  <!-- LOGIN SCREEN -->
+  <div class="login-screen" id="loginScreen">
+    <div class="login-card">
+      <div class="login-logo">AMRTM</div>
+      <div class="login-sub">Admin Portal</div>
+      <div class="login-divider"></div>
+      <form id="loginForm" class="login-form">
+        <div class="field-group">
+          <label for="adminPass">Access Password</label>
+          <div class="pass-wrap">
+            <input type="password" id="adminPass" class="field-input" placeholder="Enter your password" autocomplete="current-password"/>
+            <button type="button" class="pass-toggle" id="passToggle" aria-label="Show/hide password">
+              <svg id="eyeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="login-error" id="loginError">Incorrect password. Please try again.</div>
+        <button type="submit" class="btn-login" id="loginBtn">
+          <span>Access Dashboard</span>
+          <span class="btn-arrow">→</span>
+        </button>
+      </form>
+      <div class="login-hint">Default password: <code>amrtm2026</code></div>
+    </div>
+    <div class="login-bg-text" aria-hidden="true">AMRTM</div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div class="dashboard" id="dashboard" style="display:none">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sb-brand">
+        <span class="sb-logo">AMRTM</span>
+        <span class="sb-tag">Admin</span>
+      </div>
+      <nav class="sb-nav">
+        <a href="#" class="sb-link active" data-view="products" id="navProducts">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          Products
+        </a>
+        <a href="#" class="sb-link" data-view="settings" id="navSettings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+          Settings
+        </a>
+        <a href="index.html" class="sb-link sb-link-ext" target="_blank">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          View Live Site
+        </a>
+      </nav>
+      <button class="sb-logout" id="logoutBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Sign Out
+      </button>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <!-- PRODUCTS VIEW -->
+      <div class="view" id="viewProducts">
+        <div class="view-header">
+          <div>
+            <h1 class="view-title">Product Catalogue</h1>
+            <p class="view-sub">Manage your AMRTM bottle collection visible on the website.</p>
+          </div>
+          <button class="btn-add" id="btnAddProduct">
+            <span>+ Add Bottle</span>
+          </button>
+        </div>
+
+        <!-- Stats Row -->
+        <div class="stats-row" id="statsRow">
+          <div class="stat-card">
+            <span class="sc-label">Total Products</span>
+            <span class="sc-val" id="statTotal">0</span>
+          </div>
+          <div class="stat-card">
+            <span class="sc-label">Featured</span>
+            <span class="sc-val" id="statFeatured">0</span>
+          </div>
+          <div class="stat-card">
+            <span class="sc-label">Avg. Price</span>
+            <span class="sc-val" id="statAvg">₹0</span>
+          </div>
+          <div class="stat-card">
+            <span class="sc-label">Last Updated</span>
+            <span class="sc-val sc-small" id="statDate">—</span>
+          </div>
+        </div>
+
+        <!-- Products Table -->
+        <div class="table-card">
+          <div class="table-toolbar">
+            <input type="text" id="searchInput" class="search-input" placeholder="Search products…"/>
+            <div class="table-toolbar-right">
+              <select id="sortSelect" class="sort-select">
+                <option value="order">Custom Order</option>
+                <option value="price-asc">Price: Low → High</option>
+                <option value="price-desc">Price: High → Low</option>
+                <option value="name">Name A–Z</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="products-table" id="productsTable">
+              <thead>
+                <tr>
+                  <th style="width:40px"></th>
+                  <th>Name</th>
+                  <th>Size</th>
+                  <th>Type</th>
+                  <th>Badge</th>
+                  <th>Price</th>
+                  <th>Featured</th>
+                  <th>Visible</th>
+                  <th style="width:120px">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="productsBody"></tbody>
+            </table>
+            <div class="empty-state" id="emptyState" style="display:none">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+              <p>No products yet. Add your first bottle.</p>
+              <button class="btn-add-sm" onclick="document.getElementById('btnAddProduct').click()">Add Bottle</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SETTINGS VIEW -->
+      <div class="view" id="viewSettings" style="display:none">
+        <div class="view-header">
+          <div>
+            <h1 class="view-title">Settings</h1>
+            <p class="view-sub">Configure your admin portal preferences.</p>
+          </div>
+        </div>
+        <div class="settings-grid">
+          <div class="settings-card">
+            <h3>Change Password</h3>
+            <p>Update your admin portal access password.</p>
+            <form id="changePassForm" class="settings-form">
+              <div class="field-group">
+                <label>Current Password</label>
+                <input type="password" id="curPass" class="field-input"/>
+              </div>
+              <div class="field-group">
+                <label>New Password</label>
+                <input type="password" id="newPass" class="field-input"/>
+              </div>
+              <div class="field-group">
+                <label>Confirm New Password</label>
+                <input type="password" id="confirmPass" class="field-input"/>
+              </div>
+              <div class="settings-error" id="passError"></div>
+              <div class="settings-success" id="passSuccess"></div>
+              <button type="submit" class="btn-settings-save">Update Password</button>
+            </form>
+          </div>
+          <div class="settings-card">
+            <h3>Data Management</h3>
+            <p>Export or reset your product catalogue data.</p>
+            <div class="data-actions">
+              <button class="btn-data" id="btnExport">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Export as JSON
+              </button>
+              <button class="btn-data btn-data-danger" id="btnReset">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.51"/></svg>
+                Reset to Defaults
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- PRODUCT MODAL -->
+  <div class="modal-overlay" id="modalOverlay" style="display:none">
+    <div class="modal" id="productModal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle">Add New Bottle</h2>
+        <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+      </div>
+      <form id="productForm" class="modal-form">
+        <input type="hidden" id="editId"/>
+
+        <div class="form-row">
+          <div class="field-group">
+            <label for="fName">Bottle Name <span class="req">*</span></label>
+            <input type="text" id="fName" class="field-input" placeholder="e.g. AMRTM Essence" required/>
+          </div>
+          <div class="field-group">
+            <label for="fPrice">Price (₹) <span class="req">*</span></label>
+            <input type="number" id="fPrice" class="field-input" placeholder="149" min="1" required/>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field-group">
+            <label for="fSize">Volume / Size</label>
+            <input type="text" id="fSize" class="field-input" placeholder="e.g. 500ml, 1L"/>
+          </div>
+          <div class="field-group">
+            <label for="fType">Water Type</label>
+            <select id="fType" class="field-input">
+              <option value="Still">Still</option>
+              <option value="Sparkling">Sparkling</option>
+              <option value="Alkaline">Alkaline</option>
+              <option value="Infused">Infused</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="fDesc">Description</label>
+          <textarea id="fDesc" class="field-input field-textarea" placeholder="Short product description shown on the website…" rows="3"></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="field-group">
+            <label for="fBadge">Badge Label</label>
+            <input type="text" id="fBadge" class="field-input" placeholder="e.g. Best Seller, New, Limited"/>
+          </div>
+          <div class="field-group">
+            <label for="fSub">Subtitle / Tagline</label>
+            <input type="text" id="fSub" class="field-input" placeholder="e.g. Daily Ritual"/>
+          </div>
+        </div>
+
+        <div class="form-row form-row-checks">
+          <label class="check-label">
+            <input type="checkbox" id="fFeatured" class="check-input"/>
+            <span class="check-box"></span>
+            <span>Featured (larger card, highlighted)</span>
+          </label>
+          <label class="check-label">
+            <input type="checkbox" id="fVisible" class="check-input" checked/>
+            <span class="check-box"></span>
+            <span>Visible on website</span>
+          </label>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-cancel" id="btnCancel">Cancel</button>
+          <button type="submit" class="btn-save" id="btnSave">
+            <span id="btnSaveText">Save Product</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- DELETE CONFIRM -->
+  <div class="modal-overlay" id="deleteOverlay" style="display:none">
+    <div class="modal modal-sm">
+      <div class="delete-icon">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+      </div>
+      <h3 class="delete-title">Delete Product?</h3>
+      <p class="delete-body" id="deleteBody">This will permanently remove this bottle from your catalogue.</p>
+      <div class="delete-actions">
+        <button class="btn-cancel" id="deleteCancelBtn">Keep It</button>
+        <button class="btn-delete-confirm" id="deleteConfirmBtn">Yes, Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="admin-toast" id="adminToast"></div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AMRTM — The Nectar of Immortality</title>
+  <meta name="description" content="AMRTM. Born from 5,000-year-old Himalayan glaciers. The world's most exceptional water — pure, alkaline, transcendent." />
+  <meta property="og:title" content="AMRTM — The Nectar of Immortality" />
+  <meta property="og:description" content="Not all water is created equal. AMRTM is in a class of its own." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Premium Page Loader -->
+  <div class="page-loader" id="pageLoader">
+    <div class="loader-inner">
+      <div class="loader-logo">AMRTM</div>
+      <div class="loader-bar"><div class="loader-fill" id="loaderFill"></div></div>
+      <div class="loader-tagline">Preparing Purity</div>
+    </div>
+  </div>
+
+  <!-- Custom Cursor -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- Scroll Progress -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">
+      <a href="#home" class="brand-logo" id="brandLogo">AMRTM</a>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#story" class="nav-link">Our Story</a></li>
+      <li><a href="#source" class="nav-link">The Source</a></li>
+      <li><a href="#collection" class="nav-link">Collection</a></li>
+      <li><a href="#purity" class="nav-link">Purity</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="#collection" class="btn-nav magnetic" id="shopNowBtn">Shop Now</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span class="h-line"></span>
+      <span class="h-line"></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mob-brand">AMRTM</div>
+    <ul>
+      <li><a href="#story"      class="mob-link">Our Story</a></li>
+      <li><a href="#source"     class="mob-link">The Source</a></li>
+      <li><a href="#collection" class="mob-link">Collection</a></li>
+      <li><a href="#purity"     class="mob-link">Purity</a></li>
+      <li><a href="#contact"    class="mob-link">Contact</a></li>
+      <li><a href="#collection" class="mob-link mob-cta">Shop Now →</a></li>
+    </ul>
+    <div class="mob-footer-text">Pure · Premium · Transcendent</div>
+  </div>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="home">
+    <div class="hero-bg">
+      <img src="bg_abstract.png" alt="" class="hero-bg-img" aria-hidden="true"/>
+      <div class="hero-overlay"></div>
+    </div>
+    <canvas class="hero-canvas" id="heroCanvas"></canvas>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow" id="heroEyebrow">
+        <span class="eyebrow-line"></span>
+        <span class="eyebrow-text">Himalayan Glacier · Since Time Immemorial</span>
+        <span class="eyebrow-line"></span>
+      </div>
+
+      <h1 class="hero-title" id="heroTitle">
+        <span class="ht-row"><span class="ht-word reveal-word">Not</span><span class="ht-word reveal-word">All</span></span>
+        <span class="ht-row ht-accent"><em class="reveal-word">Water</em></span>
+        <span class="ht-row"><span class="ht-word reveal-word">Is</span><span class="ht-word reveal-word">Created</span><span class="ht-word reveal-word">Equal.</span></span>
+      </h1>
+
+      <p class="hero-sub reveal-line">
+        AMRTM is drawn from glaciers that have been filtering<br/>through sacred Himalayan rock for over five millennia —<br/>
+        <strong>untouched, alkaline, extraordinary.</strong>
+      </p>
+
+      <div class="hero-actions reveal-line">
+        <a href="#collection" class="btn-primary magnetic" id="exploreBtn">
+          <span class="btn-text">Explore Collection</span>
+          <span class="btn-arrow">→</span>
+        </a>
+        <a href="#story" class="btn-text-link" id="ourStoryBtn">
+          <span>Discover Our Story</span>
+          <span class="tl-underline"></span>
+        </a>
+      </div>
+
+      <div class="hero-stats reveal-line">
+        <div class="stat-item">
+          <span class="stat-num" data-count="8.2" data-suffix="">8.2</span>
+          <span class="stat-label">pH Alkaline</span>
+        </div>
+        <div class="stat-sep">|</div>
+        <div class="stat-item">
+          <span class="stat-num">100%</span>
+          <span class="stat-label">Natural Source</span>
+        </div>
+        <div class="stat-sep">|</div>
+        <div class="stat-item">
+          <span class="stat-num">5,000<small>m</small></span>
+          <span class="stat-label">Altitude Origin</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-bottle" id="heroBottle">
+      <div class="bottle-aura"></div>
+      <div class="bottle-aura bottle-aura-2"></div>
+      <img src="hero_bottle.png" alt="AMRTM Premium Water Bottle" class="bottle-img" id="heroBotImg"/>
+    </div>
+
+    <div class="hero-scroll" id="heroScroll">
+      <div class="hs-wheel">
+        <div class="hs-wheel-inner"></div>
+      </div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-strip">
+    <div class="marquee-track" id="marqueeTrack">
+      <span>PURITY REDEFINED</span><span class="md">✦</span>
+      <span>HIMALAYAN ORIGIN</span><span class="md">✦</span>
+      <span>ALKALINE · pH 8.2</span><span class="md">✦</span>
+      <span>84 TRACE MINERALS</span><span class="md">✦</span>
+      <span>ZERO CONTAMINANTS</span><span class="md">✦</span>
+      <span>ISO 22000 CERTIFIED</span><span class="md">✦</span>
+      <span>PURITY REDEFINED</span><span class="md">✦</span>
+      <span>HIMALAYAN ORIGIN</span><span class="md">✦</span>
+      <span>ALKALINE · pH 8.2</span><span class="md">✦</span>
+      <span>84 TRACE MINERALS</span><span class="md">✦</span>
+      <span>ZERO CONTAMINANTS</span><span class="md">✦</span>
+      <span>ISO 22000 CERTIFIED</span><span class="md">✦</span>
+    </div>
+  </div>
+
+  <!-- ============ STORY ============ -->
+  <section class="story-section" id="story">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Our Philosophy</span>
+        <h2 class="section-title split-text">
+          Born of Ancient Ice,<br/><em>Crafted for the Exceptional</em>
+        </h2>
+      </div>
+      <div class="story-grid">
+        <div class="story-text">
+          <p class="story-lead split-text">
+            In Sanskrit, <strong>Amrta</strong> (अमृत) is the nectar of immortality — the divine water of the gods.
+            AMRTM is our tribute to that sacred legacy.
+          </p>
+          <p class="story-body">
+            We did not set out to make just another water brand. We set out to redefine what water could be. Every drop of AMRTM has spent centuries filtering through ancient Himalayan strata, absorbing 84 trace minerals and emerging in perfect alkaline balance — ready to do for the body what no filtered or purified water ever could.
+          </p>
+          <p class="story-body">
+            This is not hydration. This is a ritual.
+          </p>
+          <div class="story-cta-row">
+            <a href="#purity" class="btn-text-link">
+              <span>See What Makes Us Different</span>
+              <span class="tl-underline"></span>
+            </a>
+          </div>
+        </div>
+        <div class="story-cards">
+          <div class="story-card sc-hover" data-delay="0">
+            <div class="sc-num">01</div>
+            <h3>Centuries of Patience</h3>
+            <p>Our source water filters through Himalayan rock for 500+ years before it reaches you.</p>
+          </div>
+          <div class="story-card sc-hover" data-delay="100">
+            <div class="sc-num">02</div>
+            <h3>Sustainably Sacred</h3>
+            <p>Eco-conscious harvesting that preserves the glacier's integrity for generations to come.</p>
+          </div>
+          <div class="story-card sc-hover" data-delay="200">
+            <div class="sc-num">03</div>
+            <h3>Certified Extraordinary</h3>
+            <p>ISO 22000 certified with 200+ independent quality verifications per batch.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SOURCE ============ -->
+  <section class="source-section" id="source">
+    <div class="source-bg">
+      <img src="mountain_source.png" alt="AMRTM Himalayan glacier source" class="source-img"/>
+      <div class="source-overlay"></div>
+    </div>
+    <div class="container source-content">
+      <div class="source-text">
+        <span class="section-label light">The Source</span>
+        <h2 class="section-title light split-text">
+          Where Heaven<br/><em>Meets Earth</em>
+        </h2>
+        <p class="source-desc">
+          At 5,000 metres above sea level — where the air grows thin, the silence grows deep, and the ice has not been touched since before recorded history — AMRTM begins its journey.
+        </p>
+        <div class="source-facts">
+          <div class="fact-item">
+            <span class="fact-num counter" data-target="5000" data-suffix="m">0</span>
+            <span class="fact-text">Above Sea Level</span>
+          </div>
+          <div class="fact-divider"></div>
+          <div class="fact-item">
+            <span class="fact-num counter" data-target="500" data-suffix="+">0</span>
+            <span class="fact-text">Years Filtering</span>
+          </div>
+          <div class="fact-divider"></div>
+          <div class="fact-item">
+            <span class="fact-num counter" data-target="84" data-suffix="">0</span>
+            <span class="fact-text">Natural Minerals</span>
+          </div>
+        </div>
+        <a href="#collection" class="btn-primary magnetic btn-light" id="discoverBtn">
+          <span class="btn-text">Discover the Difference</span>
+          <span class="btn-arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COLLECTION ============ -->
+  <section class="collection-section" id="collection">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Our Collection</span>
+        <h2 class="section-title split-text">
+          Crafted for<br/><em>Every Extraordinary Moment</em>
+        </h2>
+        <p class="section-subtitle">Three expressions of the same perfection — for every pursuit.</p>
+      </div>
+
+      <div class="collection-visual">
+        <div class="collection-img-wrap">
+          <img src="collection.png" alt="AMRTM bottle collection" class="collection-img"/>
+          <div class="collection-shimmer"></div>
+        </div>
+      </div>
+
+      <div class="products-grid" id="productsGrid">
+        <!-- Products dynamically loaded from products.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PURITY ============ -->
+  <section class="purity-section" id="purity">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">The AMRTM Promise</span>
+        <h2 class="section-title split-text">
+          Purity is Not a Feature.<br/><em>It's Our Entire Purpose.</em>
+        </h2>
+      </div>
+      <div class="purity-grid">
+        <div class="purity-item pi-hover" id="puAlkaline">
+          <div class="pi-num">01</div>
+          <div class="pi-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22a8 8 0 0 1-8-8c0-4 4-10 8-14 4 4 8 10 8 14a8 8 0 0 1-8 8z"/></svg>
+          </div>
+          <h3>Alkaline pH 8.2</h3>
+          <p>Naturally alkaline — not chemically adjusted. Your body knows the difference.</p>
+        </div>
+        <div class="purity-item pi-hover" id="puMineral">
+          <div class="pi-num">02</div>
+          <div class="pi-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          </div>
+          <h3>84 Trace Minerals</h3>
+          <p>Five centuries of Himalayan filtration delivers a mineral profile no lab can replicate.</p>
+        </div>
+        <div class="purity-item pi-hover" id="puZero">
+          <div class="pi-num">03</div>
+          <div class="pi-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <h3>Zero Contaminants</h3>
+          <p>No microplastics. No fluoride. No chlorine. No compromise. 200+ checks per batch.</p>
+        </div>
+        <div class="purity-item pi-hover" id="puEco">
+          <div class="pi-num">04</div>
+          <div class="pi-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2a10 10 0 0 1 9.95 11"/><path d="M17 8C8 10 5.9 16.17 3.82 19.82c-2.16 3.8.69 8.45 5.73 8.45A8 8 0 0 0 21 12c0-1.09-.14-2.14-.4-3.14"/></svg>
+          </div>
+          <h3>Carbon Neutral</h3>
+          <p>100% recyclable. Carbon-neutral operations. A pledge to protect the source that gives us life.</p>
+        </div>
+        <div class="purity-item pi-hover" id="puCert">
+          <div class="pi-num">05</div>
+          <div class="pi-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+          </div>
+          <h3>ISO 22000 Certified</h3>
+          <p>International food safety at the highest grade. Every single batch, without exception.</p>
+        </div>
+        <div class="purity-item pi-hover" id="puElectro">
+          <div class="pi-num">06</div>
+          <div class="pi-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <h3>Electrolyte Rich</h3>
+          <p>Calcium, Magnesium, Potassium — nature's electrolytes for peak cellular performance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIALS ============ -->
+  <section class="testimonials-section" id="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Voices of Excellence</span>
+        <h2 class="section-title split-text">
+          Those Who Know,<br/><em>Choose AMRTM.</em>
+        </h2>
+      </div>
+      <div class="testimonials-wrap">
+        <div class="testimonials-track" id="testimonialsTrack">
+          <div class="testimonial-card tc-active">
+            <div class="tc-quote">"</div>
+            <p class="tc-text">AMRTM has completely changed how I think about hydration. The taste is incomparable — clean, smooth, alive. It's the only water I trust.</p>
+            <div class="tc-author">
+              <div class="tc-avatar" style="background:linear-gradient(135deg,#c8cad6,#6b7087)">A</div>
+              <div class="tc-info">
+                <strong>Arjun Mehta</strong>
+                <span>Professional Athlete, National Champion</span>
+              </div>
+              <div class="tc-stars">★★★★★</div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="tc-quote">"</div>
+            <p class="tc-text">As a nutritionist, I've tested hundreds of water brands. AMRTM's mineral profile is genuinely exceptional. I recommend it to every serious client.</p>
+            <div class="tc-author">
+              <div class="tc-avatar" style="background:linear-gradient(135deg,#d6d9e4,#8e93a6)">P</div>
+              <div class="tc-info">
+                <strong>Dr. Priya Sharma</strong>
+                <span>Nutritionist & Wellness Consultant</span>
+              </div>
+              <div class="tc-stars">★★★★★</div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="tc-quote">"</div>
+            <p class="tc-text">We serve AMRTM at every executive meeting and private event. When our guests notice the water before we've said a word, that's the power of AMRTM.</p>
+            <div class="tc-author">
+              <div class="tc-avatar" style="background:linear-gradient(135deg,#b8bcc8,#4a4d5c)">R</div>
+              <div class="tc-info">
+                <strong>Rohan Kapoor</strong>
+                <span>CEO, Kapoor Luxury Hospitality</span>
+              </div>
+              <div class="tc-stars">★★★★★</div>
+            </div>
+          </div>
+        </div>
+        <div class="tc-nav">
+          <button class="tc-btn" id="tcPrev" aria-label="Previous">←</button>
+          <div class="tc-dots">
+            <span class="tc-dot active" data-idx="0"></span>
+            <span class="tc-dot" data-idx="1"></span>
+            <span class="tc-dot" data-idx="2"></span>
+          </div>
+          <button class="tc-btn" id="tcNext" aria-label="Next">→</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="contact-section" id="contact">
+    <div class="contact-bg-deco"></div>
+    <div class="container contact-content">
+      <div class="section-header">
+        <span class="section-label">Stay in the Circle</span>
+        <h2 class="section-title split-text">
+          Join Those Who Settle<br/><em>For Nothing Less.</em>
+        </h2>
+        <p class="contact-lead">First access to limited collections, private events, and the world of AMRTM.</p>
+      </div>
+      <form class="newsletter-form" id="newsletterForm">
+        <div class="form-group" id="formGroup">
+          <input type="email" id="emailInput" class="form-input" placeholder="Your email address" required autocomplete="email"/>
+          <button type="submit" class="btn-submit magnetic" id="submitBtn">
+            <span>Join Now</span>
+            <span class="btn-arrow-sm">→</span>
+          </button>
+        </div>
+        <div class="form-success" id="formSuccess">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          <span>Welcome to AMRTM. Extraordinary things await.</span>
+        </div>
+      </form>
+      <div class="contact-row">
+        <div class="contact-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 11.4a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.63 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9a16 16 0 0 0 6 6l.38-.38a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21 17z"/></svg>
+          <span>1800-AMRTM-00</span>
+        </div>
+        <div class="contact-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span>hello@amrtm.com</span>
+        </div>
+        <div class="contact-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>New Delhi, India</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand-col">
+          <span class="footer-logo">AMRTM</span>
+          <p class="footer-desc">Born from ancient glaciers.<br/>Crafted for the exceptional.</p>
+          <div class="social-links">
+            <a href="#" class="social-link" id="socialInsta" aria-label="Instagram" title="Instagram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="#" class="social-link" id="socialX" aria-label="X / Twitter" title="X / Twitter">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+            </a>
+            <a href="#" class="social-link" id="socialLI" aria-label="LinkedIn" title="LinkedIn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-links-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#story">Our Story</a></li>
+            <li><a href="#source">The Source</a></li>
+            <li><a href="#purity">Our Promise</a></li>
+            <li><a href="#">Sustainability</a></li>
+          </ul>
+        </div>
+        <div class="footer-links-col">
+          <h4>Products</h4>
+          <ul>
+            <li><a href="#collection">AMRTM Essence</a></li>
+            <li><a href="#collection">AMRTM Nectar</a></li>
+            <li><a href="#collection">AMRTM Divine</a></li>
+            <li><a href="#">Gift Collections</a></li>
+          </ul>
+        </div>
+        <div class="footer-links-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Shipping</a></li>
+            <li><a href="#">Returns</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 AMRTM. All rights reserved.</span>
+        <span class="footer-mark">Pure · Premium · Transcendent</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Toast -->
+  <div class="cart-toast" id="cartToast">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+    <span id="toastMsg">Added to cart</span>
+  </div>
+
+  <script src="products.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
